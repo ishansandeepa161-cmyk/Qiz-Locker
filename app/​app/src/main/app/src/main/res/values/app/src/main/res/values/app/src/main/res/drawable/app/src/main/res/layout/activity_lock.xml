@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0A0A0C"
@@ -12,24 +13,22 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <!-- Top App Brand -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:letterSpacing="0.15"
             android:text="QIZ LOCKER"
             android:textColor="#FF1E2D"
             android:textSize="26sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.15" />
+            android:textStyle="bold" />
 
-        <!-- Shield Fingerprint Logo image (using app launcher resource or vector) -->
         <ImageView
             android:id="@+id/imgShieldLogo"
             android:layout_width="140dp"
             android:layout_height="140dp"
             android:layout_marginTop="24dp"
-            android:src="@mipmap/ic_launcher"
-            android:contentDescription="Qiz Locker Shield" />
+            android:contentDescription="Qiz Locker Shield"
+            android:src="@mipmap/ic_launcher" />
 
         <TextView
             android:id="@+id/tvStatus"
@@ -41,7 +40,6 @@
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <!-- Verify Button -->
         <Button
             android:id="@+id/btnVerifyStep1"
             android:layout_width="200dp"
@@ -52,14 +50,13 @@
             android:textColor="#FFFFFF"
             android:textStyle="bold" />
 
-        <!-- Neon Red Fingerprint Hold Button -->
         <FrameLayout
             android:id="@+id/btnHoldFingerprint"
             android:layout_width="110dp"
             android:layout_height="110dp"
             android:layout_marginTop="36dp"
-            android:background="@drawable/bg_neon_red_button"
             android:alpha="0.3"
+            android:background="@drawable/bg_neon_red_button"
             android:clickable="false"
             android:focusable="false">
 
@@ -68,10 +65,9 @@
                 android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:src="@android:drawable/ic_lock_idle_lock"
-                android:tint="#FF1E2D" />
+                app:tint="#FF1E2D" />
         </FrameLayout>
 
-        <!-- Circular or Horizontal Progress -->
         <ProgressBar
             android:id="@+id/progressHold"
             style="?android:attr/progressBarStyleHorizontal"
@@ -97,8 +93,8 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
+        android:letterSpacing="0.1"
         android:text="SECURED BY QIZ LOCKER"
         android:textColor="#444444"
-        android:letterSpacing="0.1"
         android:textSize="11sp" />
 </RelativeLayout>
