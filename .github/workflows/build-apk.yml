@@ -27,6 +27,21 @@ jobs:
           fi
           chmod +x ./gradlew
 
+      - name: Ensure launcher icon exists
+        run: |
+          if [ ! -f app/src/main/res/mipmap-xxxhdpi/ic_launcher.png ]; then
+            mkdir -p app/src/main/res/mipmap-xxxhdpi
+            python3 - <<'EOF'
+          import struct, zlib
+          def png(w, h, r, g, b):
+              raw = b''.join(b'\x00' + bytes([r, g, b, 255]) * w for _ in range(h))
+              def chunk(t, d):
+                  return struct.pack('!I', len(d)) + t + d + struct.pack('!I', zlib.crc32(t + d) & 0xffffffff)
+              return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('!IIBBBBB', w, h, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b'')
+          open('app/src/main/res/mipmap-xxxhdpi/ic_launcher.png', 'wb').write(png(192, 192, 255, 30, 45))
+          EOF
+          fi
+
       - name: Build Debug APK
         run: |
           ./gradlew assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
