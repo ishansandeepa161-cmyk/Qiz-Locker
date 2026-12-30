@@ -28,7 +28,15 @@ jobs:
           chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee build.log
+          status=$?
+          if [ $status -ne 0 ]; then
+            echo "===== EXACT ERROR SUMMARY ====="
+            grep -E "(FAILURE:|Caused by:|Execution failed|e: |AAPT:|error:)" build.log | tail -n 25
+            exit $status
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
