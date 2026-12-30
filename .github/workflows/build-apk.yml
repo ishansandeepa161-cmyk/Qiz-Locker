@@ -33,8 +33,8 @@ jobs:
           ./gradlew assembleDebug --no-daemon 2>&1 | tee build.log
           status=$?
           if [ $status -ne 0 ]; then
-            echo "===== EXACT ERROR SUMMARY ====="
-            grep -E "(FAILURE:|Caused by:|Execution failed|e: |AAPT:|error:)" build.log | tail -n 25
+            echo "===== TAIL LOG ====="
+            tail -n 60 build.log
             exit $status
           fi
 
